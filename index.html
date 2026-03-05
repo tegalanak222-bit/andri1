@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Isma ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-deep: #ff85a2;
+            --pink-light: #ffafbd;
+            --pink-bg: #ffc3a0;
+            --text-color: #7d2d3f;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            user-select: none;
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 20%, rgba(255,255,255,0.4) 0%, transparent 80%);
+            pointer-events: none; z-index: 1;
+        }
+
+        /* ANIMASI LOVE HUJAN SELAMANYA */
+        #hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+        .heart { position: absolute; color: var(--pink-deep); font-size: 20px; opacity: 0; animation: fall linear infinite; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            position: fixed; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 10; transition: all 0.8s ease;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 30px; border-radius: 30px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 50px rgba(255, 107, 107, 0.2);
+            text-align: center; max-width: 400px; width: 85%;
+        }
+
+        .btn-style {
+            padding: 12px 25px; font-size: 0.9rem; background: var(--pink-deep);
+            color: white; border: none; border-radius: 50px; cursor: pointer;
+            font-weight: bold; box-shadow: 0 5px 15px rgba(255, 133, 162, 0.4);
+            margin: 10px 0; width: 100%; transition: 0.3s;
+        }
+
+        .hidden { display: none !important; }
+        .transparent { opacity: 0; transform: translateY(30px); pointer-events: none; }
+
+        .teks-box { font-size: 1.05rem; line-height: 1.7; color: var(--text-color); font-weight: 500; white-space: pre-wrap; }
+
+        .rating { display: flex; flex-direction: row-reverse; justify-content: center; margin: 15px 0; }
+        .rating input { display: none; }
+        .rating label { font-size: 35px; color: #fff; cursor: pointer; }
+        .rating input:checked ~ label { color: #f1c40f; }
+        textarea { width: 100%; border-radius: 15px; border: 1px solid var(--pink-light); padding: 10px; font-family: inherit; resize: none; background: rgba(255,255,255,0.5); box-sizing: border-box; }
+
+        /* --- STYLE ANIMASI KHUSUS MENYATU --- */
+        #hal-animasi-love { z-index: 50; background: rgba(255, 195, 160, 0.5); backdrop-filter: blur(10px); }
+        
+        .pecahan {
+            position: absolute; font-size: 30px; transition: all 2.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            opacity: 1; z-index: 51;
+        }
+
+        #love-besar {
+            font-size: 120px; position: absolute; z-index: 55;
+            opacity: 0; scale: 0;
+            transition: all 1s ease-out;
+            filter: drop-shadow(0 0 20px rgba(255, 133, 162, 0.8));
+        }
+        
+        /* Efek Berdenyut Love Besar */
+        @keyframes pulse {
+            0% { scale: 1; }
+            50% { scale: 1.1; }
+            100% { scale: 1; }
+        }
+    </style>
+</head>
+<body onclick="spawnBunga(event.clientX, event.clientY, '🌸')">
+
+    <div class="overlay"></div>
+    <div id="hearts"></div>
+
+    <audio id="laguIsma" loop>
+        <source src="https://g.top4top.io/m_3715cy1ct1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="hal1" class="container">
+        <div class="glass-card">
+            <h1 style="color: var(--text-color);">Halo Isma ❤️</h1>
+            <p style="color: #8a4b59;">Nyalakan musiknya dulu ya...</p>
+            <button id="btnPlay" class="btn-style" style="background:white; color:var(--pink-deep); border:1px solid var(--pink-deep)" onclick="putarMusik()">🎵 AKTIFKAN MUSIK</button>
+            <button id="btnMulai" class="btn-style hidden" onclick="pindah('hal1', 'menu')">MULAI ✨</button>
+        </div>
+    </div>
+
+    <div id="menu" class="container hidden transparent">
+        <div class="glass-card">
+            <h2 style="color: var(--text-color);">Pilih Pesanmu ❤️</h2>
+            <button class="btn-style" onclick="pilihOpsi(1)">Opsi 1: Kata-kata 1 🌸</button>
+            <button class="btn-style" onclick="pilihOpsi(2)">Opsi 2: Kata-kata 2 🥺</button>
+        </div>
+    </div>
+
+    <div id="hal-teks" class="container hidden transparent">
+        <div class="glass-card">
+            <div id="konten-teks" class="teks-box"></div>
+            <button id="btnLanjutTeks" class="btn-style hidden"></button>
+        </div>
+    </div>
+
+    <div id="hal-animasi-love" class="container hidden transparent">
+        <div id="love-besar">❤️</div>
+        </div>
+
+    <div id="hal-rate" class="container hidden transparent">
+        <div class="glass-card">
+            <h2 style="color: var(--text-color); margin: 0;">Rating & Ulasan</h2>
+            <p style="color: #8a4b59; font-size: 0.8rem;">Gimana menurutmu tentang Andri? hehe</p>
+            <div class="rating">
+                <input type="radio" name="star" id="star5" value="5 Bintang"><label for="star5">★</label>
+                <input type="radio" name="star" id="star4" value="4 Bintang"><label for="star4">★</label>
+                <input type="radio" name="star" id="star3" value="3 Bintang"><label for="star3">★</label>
+                <input type="radio" name="star" id="star2" value="2 Bintang"><label for="star2">★</label>
+                <input type="radio" name="star" id="star1" value="1 Bintang"><label for="star1">★</label>
+            </div>
+            <textarea id="ulasan" rows="3" placeholder="Tulis ulasanmu di sini..."></textarea>
+            <button class="btn-style" onclick="kirimWA()">Kirim ke WA Andri 🚀</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('laguIsma');
+        
+        const pesanOpsi1_H1 = "halooo ismaa selalu semangat yaa, akuu pastinya akan dukung kamuu teruss, kamuu jangan sampai lesu berlebihan, kaloo capee istirahattt, dan kalau butuh temen cerita, akuu siap menemani kamuu, yaaa mungkin kamuu butuh waktuu buat bisaa percayaa samaa akuu, owhh iyaaaaa jangann takutt samaa seseorang yangg enggaa ada hubungan samaa akuu, akuu tuhh akann tetep pilihh kamuu dan prioritas akuu tuh kamuuuu, jadiiii pemenangg nyaaa teteppppp kamuuuu hehehe i loveeee youuuu. 🌸✨";
+        const pesanOpsi1_H2 = "sehatt sehatt yaaa kakaaa isma hehehe lovee youu wleee 😋💗";
+
+        const pesanOpsi2_H1 = "halooo kak ,maaf yaa kalauu akuu suka banget bikin masalah atau bikin kamu gamood,maaap yaaaa,hmm akuu udahh bikin salah berkali kalii ke kamuu, mmmm akuu bener bener engga becus,maap yaaaa,jikaa akuu adaa salah dari sikap akuu kamuu bilang ajaa ,nanti akuu akan rubah nyaa demii kamuu,akuu engga mauu bikin kamuu enggaa nyaman,jadii kalauu akuu adaa salah blak blak in ajaa jangan di pendam yaaaa okeyy? biar sepenuhnyaa tauu kesalahan nyaa apaa okeyyy?";
+        const pesanOpsi2_H2 = "maaaf yaaa kayanyaaa salahh akuu terlaluu banyakk,akuu udah bikin kamuu gamood berkali kalii hmm maaaaaaaaap yaaaaaa 😭😭😓";
+
+        // Efek Hujan Love
+        setInterval(() => {
+            const h = document.createElement('div'); h.className = 'heart';
+            h.innerText = ['❤️', '💗', '💖'][Math.floor(Math.random() * 3)];
+            h.style.left = Math.random() * 100 + 'vw'; h.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.getElementById('hearts').appendChild(h); setTimeout(() => h.remove(), 5000);
+        }, 100);
+
+        function putarMusik() { audio.play().then(() => { document.getElementById('btnPlay').classList.add('hidden'); document.getElementById('btnMulai').classList.remove('hidden'); }); }
+
+        function pindah(dari, ke) {
+            document.getElementById(dari).classList.add('transparent');
+            setTimeout(() => {
+                document.getElementById(dari).classList.add('hidden');
+                const next = document.getElementById(ke);
+                next.classList.remove('hidden');
+                setTimeout(() => next.classList.remove('transparent'), 50);
+            }, 800);
+        }
+
+        function pilihOpsi(n) {
+            pindah('menu', 'hal-teks');
+            const target = document.getElementById('konten-teks');
+            const btn = document.getElementById('btnLanjutTeks');
+            target.innerHTML = ""; btn.classList.add('hidden');
+
+            if(n === 1) {
+                ketikTeks(target, pesanOpsi1_H1, () => {
+                    btn.innerText = "Lanjut ❤️"; btn.classList.remove('hidden');
+                    btn.onclick = () => {
+                        target.innerHTML = ""; btn.classList.add('hidden');
+                        ketikTeks(target, pesanOpsi1_H2, () => {
+                            btn.innerText = "Beri Ulasan ✍️"; btn.classList.remove('hidden');
+                            btn.onclick = mulaiAnimasiMenyatu;
+                        });
+                    };
+                });
+            } else {
+                ketikTeks(target, pesanOpsi2_H1, () => {
+                    btn.innerText = "Lanjut... 🥺"; btn.classList.remove('hidden');
+                    btn.onclick = () => {
+                        target.innerHTML = ""; btn.classList.add('hidden');
+                        ketikTeks(target, pesanOpsi2_H2, () => {
+                            btn.innerText = "Beri Ulasan ✍️"; btn.classList.remove('hidden');
+                            btn.onclick = mulaiAnimasiMenyatu;
+                        });
+                    };
+                });
+            }
+        }
+
+        function ketikTeks(el, teks, cb) {
+            let i = 0; function j() {
+                if (i < teks.length) { el.innerHTML += teks.charAt(i); i++; setTimeout(j, 50); }
+                else if (cb) cb();
+            } j();
+        }
+
+        // --- FUNGSI ANIMASI LOVE MENYATU (BARU) ---
+        function mulaiAnimasiMenyatu() {
+            pindah('hal-teks', 'hal-animasi-love');
+            const container = document.getElementById('hal-animasi-love');
+            const loveBesar = document.getElementById('love-besar');
+            const jumlahPecahan = 12;
+            const pecahanList = [];
+
+            // 1. Spawn Pecahan 💔 di posisi acak (berhamburan)
+            for (let i = 0; i < jumlahPecahan; i++) {
+                const p = document.createElement('div');
+                p.className = 'pecahan';
+                p.innerText = '💔';
+                // Posisi acak di luar card
+                const sudut = Math.random() * Math.PI * 2;
+                const radius = 250 + Math.random() * 100;
+                p.style.left = `calc(50% + ${Math.cos(sudut) * radius}px)`;
+                p.style.top = `calc(50% + ${Math.sin(sudut) * radius}px)`;
+                p.style.transform = `translate(-50%, -50%) rotate(${Math.random() * 360}deg)`;
+                container.appendChild(p);
+                pecahanList.push(p);
+            }
+
+            // 2. Animasikan menyatu ke tengah (setelah delay kecil)
+            setTimeout(() => {
+                pecahanList.forEach(p => {
+                    p.style.left = '50%';
+                    p.style.top = '50%';
+                    p.style.transform = 'translate(-50%, -50%) rotate(0deg)';
+                    p.style.opacity = '0'; // Hilang saat sampai tengah
+                });
+            }, 500);
+
+            // 3. Munculkan Love Besar ❤️
+            setTimeout(() => {
+                loveBesar.style.opacity = '1';
+                loveBesar.style.scale = '1';
+                loveBesar.style.animation = 'pulse 1.5s infinite'; // Mulai berdenyut
+            }, 2500);
+
+            // 4. Pindah ke halaman Rate (otomatis)
+            setTimeout(() => {
+                loveBesar.style.animation = 'none'; // Stop denyut
+                loveBesar.style.opacity = '0';
+                loveBesar.style.scale = '0';
+                // Bersihkan pecahan
+                pecahanList.forEach(p => p.remove());
+                pindah('hal-animasi-love', 'hal-rate');
+            }, 4500);
+        }
+
+        function kirimWA() {
+            const r = document.querySelector('input[name="star"]:checked');
+            if (!r) return alert("Pilih bintang dulu!");
+            const msg = `Halo Andri! Isma udah baca pesannya.\n\nRating: ${r.value}\nUlasan: ${document.getElementById('ulasan').value || "-"}`;
+            window.open(`https://wa.me/6285179767495?text=${encodeURIComponent(msg)}`);
+        }
+
+        function spawnBunga(x, y, s) {
+            const p = document.createElement('div');
+            p.style.position = 'fixed'; p.style.left = x+'px'; p.style.top = y+'px';
+            p.style.pointerEvents = 'none'; p.innerText = s; p.style.fontSize = '25px'; p.style.zIndex = '100';
+            p.animate([{transform: 'translateY(0) rotate(0)', opacity: 1}, {transform: 'translateY(100vh) rotate(360deg)', opacity: 0}], {duration: 3000});
+            document.body.appendChild(p); setTimeout(() => p.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
